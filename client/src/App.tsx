@@ -30,6 +30,12 @@ function App() {
     if (tg) {
       tg.ready();
       tg.expand();
+      try {
+        tg.requestFullscreen();
+      } catch (e) {
+        console.log("Fullscreen not supported or failed");
+      }
+      
       // Set colors to match the dark luxury theme
       // bg-background is hsl(0 0% 4%) -> #0a0a0a
       tg.setHeaderColor('#0a0a0a');

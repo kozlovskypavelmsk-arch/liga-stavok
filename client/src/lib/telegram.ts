@@ -5,6 +5,7 @@ declare global {
       WebApp: {
         ready: () => void;
         expand: () => void;
+        requestFullscreen: () => void;
         close: () => void;
         MainButton: {
           text: string;
