@@ -1,8 +1,6 @@
 import { MobileLayout } from "@/components/layout/MobileLayout";
 import { PrivilegeCard } from "@/components/privileges/PrivilegeCard";
-import luxuryRest from "@assets/stock_images/luxury_restaurant_in_fe810855.jpg";
-import privateJet from "@assets/stock_images/private_jet_interior_d755ac60.jpg";
-import spa from "@assets/stock_images/luxury_spa_dark_inte_c803eb6b.jpg";
+import { Film, Plane, Sparkles, Utensils } from "lucide-react";
 
 export default function Privileges() {
   const categories = ["Все", "Рестораны", "Отели", "Авто", "События"];
@@ -17,10 +15,10 @@ export default function Privileges() {
         {categories.map((cat, i) => (
           <button 
             key={cat} 
-            className={`px-4 py-2 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${
+            className={`px-4 py-2 rounded-full text-xs font-medium whitespace-nowrap transition-colors border ${
               i === 0 
-                ? "bg-primary text-black font-bold" 
-                : "bg-white/5 text-white/70 hover:bg-white/10"
+                ? "bg-primary text-black border-primary font-bold" 
+                : "bg-transparent text-white/70 border-white/10 hover:border-white/30 hover:text-white"
             }`}
           >
             {cat}
@@ -33,25 +31,25 @@ export default function Privileges() {
         <PrivilegeCard 
           title="White Rabbit Private Dinner" 
           category="Рестораны"
-          image={luxuryRest}
+          icon={Utensils}
           status="Platinum Access"
         />
         <PrivilegeCard 
           title="Бизнес-джет Москва — Дубай" 
           category="Авиация"
-          image={privateJet}
+          icon={Plane}
           status="Black Only"
         />
         <PrivilegeCard 
           title="Barvikha Luxury Spa" 
           category="SPA & Wellness"
-          image={spa}
+          icon={Sparkles}
           status="Gold+"
         />
          <PrivilegeCard 
           title="Кинотеатр «Москва»" 
           category="Кино"
-          image="https://images.unsplash.com/photo-1517604931442-71053e6e2306?auto=format&fit=crop&q=80&w=1000"
+          icon={Film}
           status="Platinum"
         />
       </div>

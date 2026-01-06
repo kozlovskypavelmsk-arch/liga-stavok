@@ -1,11 +1,8 @@
 import { MobileLayout } from "@/components/layout/MobileLayout";
 import { StatusCard } from "@/components/dashboard/StatusCard";
 import { PrivilegeCard } from "@/components/privileges/PrivilegeCard";
-import { motion } from "framer-motion";
-import { Bell, ChevronRight, Gem } from "lucide-react";
+import { Bell, ChevronRight, Gem, Plane, Utensils } from "lucide-react";
 import { Link } from "wouter";
-import luxuryRest from "@assets/stock_images/luxury_restaurant_in_fe810855.jpg";
-import privateJet from "@assets/stock_images/private_jet_interior_d755ac60.jpg";
 
 export default function Home() {
   return (
@@ -62,13 +59,13 @@ export default function Home() {
           <PrivilegeCard 
             title="White Rabbit Private Dinner" 
             category="Рестораны"
-            image={luxuryRest}
+            icon={Utensils}
             status="Platinum"
           />
           <PrivilegeCard 
             title="Бизнес-джет Москва — Ницца" 
             category="Авиация"
-            image={privateJet}
+            icon={Plane}
             status="Black"
           />
         </div>
