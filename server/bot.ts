@@ -50,7 +50,7 @@ export async function startBot() {
 
     // Set bot description (shown before pressing Start)
     await bot.api.setMyDescription(
-      "LIGA STAVOK PRIVATE\n\nЗакрытый клуб для участников, управляющих крупными решениями.\n\nДоступ строго по приглашению."
+      "Закрытый клуб для участников, управляющих крупными решениями.\n\nДоступ строго по приглашению."
     );
 
     // Set short description
