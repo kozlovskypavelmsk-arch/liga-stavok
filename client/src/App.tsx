@@ -8,6 +8,8 @@ import Home from "@/pages/home";
 import Privileges from "@/pages/privileges";
 import Events from "@/pages/events";
 import Concierge from "@/pages/concierge";
+import { useEffect } from "react";
+import { useTelegram } from "@/lib/telegram";
 
 function Router() {
   return (
@@ -22,6 +24,19 @@ function Router() {
 }
 
 function App() {
+  const { tg } = useTelegram();
+
+  useEffect(() => {
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      // Set colors to match the dark luxury theme
+      // bg-background is hsl(0 0% 4%) -> #0a0a0a
+      tg.setHeaderColor('#0a0a0a');
+      tg.setBackgroundColor('#0a0a0a');
+    }
+  }, [tg]);
+
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
