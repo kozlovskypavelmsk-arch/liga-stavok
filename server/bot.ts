@@ -21,7 +21,7 @@ bot.command("start", async (ctx) => {
   const firstName = ctx.from?.first_name || "Участник";
 
   await ctx.reply(
-    `${firstName}.\n\nВаш доступ в Клуб Власти подтверждён.\n\nЭто закрытое пространство от Лиги Ставок для участников, принимающих решения.`,
+    `${firstName}.\n\nДоступ открыт.\n\nElite Club\nЗакрытое пространство Лиги Ставок\nдля принимающих решения.`,
     {
       parse_mode: "HTML",
     }
