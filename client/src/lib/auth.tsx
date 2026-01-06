@@ -1,12 +1,15 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from "react";
 import { useTelegram } from "./telegram";
-import { authenticateWithTelegram } from "./api";
+import { authenticateWithTelegram, verifyUser as verifyUserApi } from "./api";
 import type { User } from "@shared/schema";
 
 interface AuthContextType {
   user: User | null;
   isLoading: boolean;
   error: string | null;
+  isVerified: boolean;
+  verify: (code: string) => Promise<void>;
+  isVerifying: boolean;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -14,13 +17,15 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [isVerifying, setIsVerifying] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const { tg } = useTelegram();
+
+  const isVerified = user?.isVerified === "true";
 
   useEffect(() => {
     async function authenticate() {
       try {
-        // In Telegram Web App
         if (tg && tg.initDataUnsafe?.user) {
           const telegramUser = tg.initDataUnsafe.user;
           const authenticatedUser = await authenticateWithTelegram({
@@ -30,9 +35,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             username: telegramUser.username,
           });
           setUser(authenticatedUser);
-        }
-        // Fallback for development/testing
-        else {
+        } else {
           const authenticatedUser = await authenticateWithTelegram({
             telegramId: "demo_user",
             firstName: "Viktor",
@@ -51,8 +54,30 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     authenticate();
   }, [tg]);
 
+  const verify = async (code: string) => {
+    if (!user) return;
+    
+    setIsVerifying(true);
+    try {
+      const telegramId = tg?.initDataUnsafe?.user?.id?.toString() || "demo_user";
+      const firstName = tg?.initDataUnsafe?.user?.first_name || user.firstName || "Участник";
+      
+      const verifiedUser = await verifyUserApi({
+        userId: user.id,
+        code,
+        telegramId,
+        firstName,
+      });
+      setUser(verifiedUser);
+    } catch (err) {
+      throw err;
+    } finally {
+      setIsVerifying(false);
+    }
+  };
+
   return (
-    <AuthContext.Provider value={{ user, isLoading, error }}>
+    <AuthContext.Provider value={{ user, isLoading, error, isVerified, verify, isVerifying }}>
       {children}
     </AuthContext.Provider>
   );

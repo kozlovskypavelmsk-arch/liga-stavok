@@ -8,21 +8,26 @@ const bot = new Bot(process.env.TELEGRAM_BOT_TOKEN);
 
 // Get the webapp URL from environment or use default
 const getWebAppUrl = () => {
-  // In production, use the deployed URL
+  if (process.env.REPLIT_DEPLOYMENT_URL) {
+    return process.env.REPLIT_DEPLOYMENT_URL;
+  }
   if (process.env.REPL_SLUG && process.env.REPL_OWNER) {
     return `https://${process.env.REPL_SLUG}.${process.env.REPL_OWNER}.repl.co`;
   }
-  // Fallback for development
   return process.env.WEBAPP_URL || "https://localhost:5000";
 };
 
 // Handle /start command
 bot.command("start", async (ctx) => {
   const firstName = ctx.from?.first_name || "Участник";
+  
+  const keyboard = new InlineKeyboard()
+    .webApp("Войти в Клуб", getWebAppUrl());
 
   await ctx.reply(
-    `${firstName}.\n\nВаш доступ в Elite Club подтверждён.\n\nЭто закрытое пространство от Лиги Ставок для участников, принимающих решения.`,
+    `${firstName}.\n\nВаш доступ в Elite Club ожидает подтверждения.\n\nВойдите в приложение и введите уникальный код для активации членства.`,
     {
+      reply_markup: keyboard,
       parse_mode: "HTML",
     }
   );
@@ -41,24 +46,32 @@ bot.on("message", async (ctx) => {
   );
 });
 
+// Function to send notification to user
+export async function sendAccessConfirmation(chatId: string, firstName: string) {
+  try {
+    await bot.api.sendMessage(
+      chatId,
+      `${firstName}, ваш доступ в Elite Club подтверждён.\n\nДобро пожаловать в закрытое пространство Лиги Ставок.`
+    );
+  } catch (error) {
+    console.error("Failed to send confirmation message:", error);
+  }
+}
+
 export async function startBot() {
   try {
-    // Set bot commands
     await bot.api.setMyCommands([
-      { command: "start", description: "Войти в Клуб Власти" },
+      { command: "start", description: "Войти в Elite Club" },
     ]);
 
-    // Set bot description (shown before pressing Start)
     await bot.api.setMyDescription(
       "Закрытый клуб для участников, управляющих крупными решениями.\n\nДоступ строго по приглашению."
     );
 
-    // Set short description
     await bot.api.setMyShortDescription(
-      "Клуб Власти. Доступ по приглашению."
+      "Elite Club. Доступ по приглашению."
     );
 
-    // Start the bot
     bot.start({
       onStart: () => {
         console.log("Telegram bot started");

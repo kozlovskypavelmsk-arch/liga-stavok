@@ -9,6 +9,7 @@ export interface IStorage {
   getUserByTelegramId(telegramId: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
   updateUserStatus(id: string, status: string): Promise<User | undefined>;
+  verifyUser(id: string, code: string): Promise<User | undefined>;
   
   // Messages
   getMessagesByUserId(userId: string): Promise<Message[]>;
@@ -39,6 +40,15 @@ export class DatabaseStorage implements IStorage {
     const [user] = await db
       .update(users)
       .set({ status })
+      .where(eq(users.id, id))
+      .returning();
+    return user || undefined;
+  }
+
+  async verifyUser(id: string, code: string): Promise<User | undefined> {
+    const [user] = await db
+      .update(users)
+      .set({ isVerified: "true", verificationCode: code })
       .where(eq(users.id, id))
       .returning();
     return user || undefined;

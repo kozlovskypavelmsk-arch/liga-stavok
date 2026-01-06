@@ -3,6 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertUserSchema, insertMessageSchema } from "@shared/schema";
 import { z } from "zod";
+import { sendAccessConfirmation } from "./bot";
 
 export async function registerRoutes(
   httpServer: Server,
@@ -74,6 +75,33 @@ export async function registerRoutes(
         return res.status(400).json({ error: "Invalid message data", details: error.errors });
       }
       console.error("Create message error:", error);
+      return res.status(500).json({ error: "Internal server error" });
+    }
+  });
+
+  // Verify user with code
+  app.post("/api/verify", async (req, res) => {
+    try {
+      const { userId, code, telegramId, firstName } = req.body;
+      
+      if (!userId || !code) {
+        return res.status(400).json({ error: "userId and code are required" });
+      }
+
+      const user = await storage.verifyUser(userId, code);
+      
+      if (!user) {
+        return res.status(404).json({ error: "User not found" });
+      }
+
+      // Send confirmation to Telegram bot
+      if (telegramId) {
+        await sendAccessConfirmation(telegramId, firstName || "Участник");
+      }
+
+      return res.json(user);
+    } catch (error) {
+      console.error("Verify error:", error);
       return res.status(500).json({ error: "Internal server error" });
     }
   });

@@ -10,6 +10,8 @@ export const users = pgTable("users", {
   lastName: text("last_name"),
   username: text("username"),
   status: text("status").notNull().default("BLACK"), // SILVER, GOLD, PLATINUM, BLACK, ICON
+  isVerified: text("is_verified").notNull().default("false"), // "true" or "false"
+  verificationCode: text("verification_code"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 

@@ -8,11 +8,26 @@ import Home from "@/pages/home";
 import Privileges from "@/pages/privileges";
 import Events from "@/pages/events";
 import Concierge from "@/pages/concierge";
+import Verify from "@/pages/verify";
 import { useEffect } from "react";
 import { useTelegram } from "@/lib/telegram";
-import { AuthProvider } from "@/lib/auth";
+import { AuthProvider, useAuth } from "@/lib/auth";
 
-function Router() {
+function AppRoutes() {
+  const { isLoading, isVerified, verify, isVerifying } = useAuth();
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="animate-pulse text-white/30">Загрузка...</div>
+      </div>
+    );
+  }
+
+  if (!isVerified) {
+    return <Verify onVerify={verify} isLoading={isVerifying} />;
+  }
+
   return (
     <Switch>
       <Route path="/" component={Home} />
@@ -37,8 +52,6 @@ function App() {
         console.log("Fullscreen not supported or failed");
       }
       
-      // Set colors to match the dark luxury theme
-      // bg-background is hsl(0 0% 4%) -> #0a0a0a
       tg.setHeaderColor('#0a0a0a');
       tg.setBackgroundColor('#0a0a0a');
     }
@@ -49,7 +62,7 @@ function App() {
       <AuthProvider>
         <TooltipProvider>
           <Toaster />
-          <Router />
+          <AppRoutes />
         </TooltipProvider>
       </AuthProvider>
     </QueryClientProvider>

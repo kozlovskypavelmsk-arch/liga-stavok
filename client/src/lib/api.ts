@@ -52,3 +52,22 @@ export async function sendMessage(message: InsertMessage): Promise<Message> {
   
   return response.json();
 }
+
+export async function verifyUser(data: {
+  userId: string;
+  code: string;
+  telegramId?: string;
+  firstName?: string;
+}): Promise<User> {
+  const response = await fetch("/api/verify", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });
+  
+  if (!response.ok) {
+    throw new Error("Verification failed");
+  }
+  
+  return response.json();
+}
