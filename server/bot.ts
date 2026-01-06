@@ -19,14 +19,10 @@ const getWebAppUrl = () => {
 // Handle /start command
 bot.command("start", async (ctx) => {
   const firstName = ctx.from?.first_name || "Участник";
-  
-  const keyboard = new InlineKeyboard()
-    .webApp("Войти в Клуб", getWebAppUrl());
 
   await ctx.reply(
     `${firstName}.\n\nВаш доступ в Клуб Власти подтверждён.\n\nЭто закрытое пространство для участников, принимающих решения.`,
     {
-      reply_markup: keyboard,
       parse_mode: "HTML",
     }
   );
