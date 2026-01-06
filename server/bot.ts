@@ -76,6 +76,12 @@ export async function startBot() {
       onStart: () => {
         console.log("Telegram bot started");
       },
+    }).catch((error: any) => {
+      if (error?.error_code === 409) {
+        console.log("Bot already running in another instance, skipping polling");
+      } else {
+        console.error("Bot polling error:", error);
+      }
     });
   } catch (error) {
     console.error("Failed to start Telegram bot:", error);
