@@ -27,7 +27,7 @@ export function StatusCard() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5, duration: 1 }}
         >
-          <span className="block text-xs uppercase tracking-[0.3em] text-white/30 mb-2 font-sans font-light">
+          <span className="block text-xs uppercase tracking-[0.3em] text-white/50 mb-2 font-sans font-light">
             Статус подтверждён
           </span>
           <h1 className="text-5xl md:text-6xl font-display font-medium text-white tracking-wide">
@@ -41,8 +41,8 @@ export function StatusCard() {
           transition={{ delay: 1.2, duration: 1 }}
           className="flex items-center justify-center gap-2 mt-4"
         >
-          <div className="h-1.5 w-1.5 rounded-full bg-primary/40 animate-pulse" />
-          <span className="text-[10px] uppercase tracking-[0.2em] text-primary/60 font-medium">
+          <div className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
+          <span className="text-[10px] uppercase tracking-[0.2em] text-primary font-medium">
             Доступ активен
           </span>
         </motion.div>

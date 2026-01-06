@@ -28,10 +28,10 @@ export default function Home() {
         transition={{ delay: 2.5, duration: 1 }}
         className="fixed bottom-32 left-0 right-0 flex justify-center gap-12"
       >
-        <Link href="/concierge" className="text-[10px] uppercase tracking-[0.2em] text-white/30 hover:text-primary transition-colors duration-500">
+        <Link href="/concierge" className="text-[10px] uppercase tracking-[0.2em] text-white/50 hover:text-primary transition-colors duration-500">
           Консьерж
         </Link>
-        <Link href="/privileges" className="text-[10px] uppercase tracking-[0.2em] text-white/30 hover:text-primary transition-colors duration-500">
+        <Link href="/privileges" className="text-[10px] uppercase tracking-[0.2em] text-white/50 hover:text-primary transition-colors duration-500">
           Возможности
         </Link>
       </motion.div>

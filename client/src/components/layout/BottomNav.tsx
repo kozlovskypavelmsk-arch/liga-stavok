@@ -26,7 +26,7 @@ export function BottomNav() {
               <item.icon 
                 className={cn(
                   "h-5 w-5 transition-all duration-500",
-                  isActive ? "text-primary opacity-100" : "text-white/20 group-hover:text-white/40"
+                  isActive ? "text-primary opacity-100" : "text-white/50 group-hover:text-white/70"
                 )} 
                 strokeWidth={1}
               />
