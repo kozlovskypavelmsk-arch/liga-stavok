@@ -1,6 +1,19 @@
 import { motion } from "framer-motion";
+import { useAuth } from "@/lib/auth";
 
 export function StatusCard() {
+  const { user, isLoading } = useAuth();
+
+  if (isLoading) {
+    return (
+      <div className="w-full flex flex-col items-center justify-center py-12">
+        <div className="animate-pulse">
+          <div className="h-12 w-32 bg-white/5 mb-4 rounded"></div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <motion.div 
       initial={{ opacity: 0 }}
@@ -18,7 +31,7 @@ export function StatusCard() {
             Статус подтверждён
           </span>
           <h1 className="text-5xl md:text-6xl font-display font-medium text-white tracking-wide">
-            BLACK
+            {user?.status || "BLACK"}
           </h1>
         </motion.div>
 

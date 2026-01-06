@@ -10,6 +10,7 @@ import Events from "@/pages/events";
 import Concierge from "@/pages/concierge";
 import { useEffect } from "react";
 import { useTelegram } from "@/lib/telegram";
+import { AuthProvider } from "@/lib/auth";
 
 function Router() {
   return (
@@ -45,10 +46,12 @@ function App() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster />
-        <Router />
-      </TooltipProvider>
+      <AuthProvider>
+        <TooltipProvider>
+          <Toaster />
+          <Router />
+        </TooltipProvider>
+      </AuthProvider>
     </QueryClientProvider>
   );
 }

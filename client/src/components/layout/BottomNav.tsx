@@ -18,20 +18,22 @@ export function BottomNav() {
         {navItems.map((item) => {
           const isActive = location === item.href;
           return (
-            <Link key={item.href} href={item.href}>
-              <a className="group flex flex-col items-center justify-center w-12 cursor-pointer">
-                <item.icon 
-                  className={cn(
-                    "h-5 w-5 transition-all duration-500",
-                    isActive ? "text-primary opacity-100" : "text-white/20 group-hover:text-white/40"
-                  )} 
-                  strokeWidth={1}
-                />
-                <span className={cn(
-                  "h-0.5 w-0.5 rounded-full mt-2 transition-all duration-500",
-                  isActive ? "bg-primary opacity-100" : "bg-transparent opacity-0"
-                )} />
-              </a>
+            <Link 
+              key={item.href} 
+              href={item.href}
+              className="group flex flex-col items-center justify-center w-12 cursor-pointer"
+            >
+              <item.icon 
+                className={cn(
+                  "h-5 w-5 transition-all duration-500",
+                  isActive ? "text-primary opacity-100" : "text-white/20 group-hover:text-white/40"
+                )} 
+                strokeWidth={1}
+              />
+              <span className={cn(
+                "h-0.5 w-0.5 rounded-full mt-2 transition-all duration-500",
+                isActive ? "bg-primary opacity-100" : "bg-transparent opacity-0"
+              )} />
             </Link>
           );
         })}
