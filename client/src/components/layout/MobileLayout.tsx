@@ -25,7 +25,7 @@ export function MobileLayout({ children, className, hideNav = false }: MobileLay
       <div className="fixed inset-0 z-0 bg-radial-gradient from-transparent via-background/50 to-background pointer-events-none" />
 
       {/* Content */}
-      <main className={`relative z-10 pb-safe px-6 pt-safe min-h-[100dvh] flex flex-col ${className}`}>
+      <main className={`relative z-10 pb-24 px-6 pt-16 min-h-[100dvh] flex flex-col ${className}`}>
         {children}
       </main>
 

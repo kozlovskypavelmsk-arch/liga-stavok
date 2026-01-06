@@ -48,18 +48,18 @@ export default function Concierge() {
 
   return (
     <MobileLayout className="!pb-0 !px-0" hideNav={false}>
-      <div className="px-6 mb-8 mt-4">
+      <div className="px-6 mb-8 mt-2">
         <h2 className="font-display text-2xl text-white tracking-wide">Консьерж</h2>
         <div className="flex items-center gap-2 mt-1">
           <span className="h-1 w-1 rounded-full bg-primary animate-pulse" />
-          <p className="text-[10px] uppercase tracking-[0.2em] text-white/30">Канал связи защищён</p>
+          <p className="text-[10px] uppercase tracking-[0.2em] text-white/50">Канал связи защищён</p>
         </div>
       </div>
 
       <div className="flex-1 overflow-y-auto space-y-6 px-6 scrollbar-hide pb-32">
         {messages.length === 0 ? (
           <div className="text-center pt-20">
-            <p className="text-sm text-white/20 font-light">Отправьте первое сообщение</p>
+            <p className="text-sm text-white/40 font-light">Отправьте первое сообщение</p>
           </div>
         ) : (
           messages.map((msg, i) => (
@@ -89,13 +89,13 @@ export default function Concierge() {
             onChange={(e) => setInputValue(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && handleSend()}
             placeholder="Распоряжение..." 
-            className="w-full bg-white/[0.03] border-b border-white/10 py-4 pl-0 pr-12 text-sm text-white placeholder:text-white/20 focus:outline-none focus:border-primary/30 transition-colors font-light tracking-wide rounded-none"
+            className="w-full bg-white/[0.03] border-b border-white/15 py-4 pl-0 pr-12 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-primary/40 transition-colors font-light tracking-wide rounded-none"
             disabled={sendMutation.isPending}
           />
           <button 
             onClick={handleSend}
             disabled={!inputValue.trim() || sendMutation.isPending}
-            className="absolute right-0 top-3 text-white/30 hover:text-primary transition-colors disabled:opacity-20"
+            className="absolute right-0 top-3 text-white/50 hover:text-primary transition-colors disabled:opacity-30"
           >
             <Send className="h-4 w-4" strokeWidth={1} />
           </button>

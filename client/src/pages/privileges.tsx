@@ -16,13 +16,13 @@ function Capability({ label, description, isLocked }: CapabilityProps) {
           {label}
         </h3>
         {description && (
-          <p className="text-xs text-white/40 font-light tracking-wide max-w-[80%] leading-relaxed">
+          <p className="text-xs text-white/60 font-light tracking-wide max-w-[80%] leading-relaxed">
             {description}
           </p>
         )}
       </div>
       {!isLocked && (
-        <ArrowRight className="h-4 w-4 text-white/20 group-hover:text-primary transition-colors duration-500 mt-1" strokeWidth={1} />
+        <ArrowRight className="h-4 w-4 text-white/40 group-hover:text-primary transition-colors duration-500 mt-1" strokeWidth={1} />
       )}
     </div>
   );
@@ -61,7 +61,7 @@ export default function Privileges() {
           />
         </div>
 
-        <p className="fixed bottom-32 text-[10px] text-white/20 uppercase tracking-[0.2em] w-full text-center left-0">
+        <p className="fixed bottom-32 text-[10px] text-white/40 uppercase tracking-[0.2em] w-full text-center left-0">
           Полный список скрыт
         </p>
       </motion.div>
