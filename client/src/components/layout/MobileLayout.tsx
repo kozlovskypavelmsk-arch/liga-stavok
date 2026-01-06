@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 import { BottomNav } from "./BottomNav";
-import bgTexture from "@assets/generated_images/dark_luxury_abstract_background_texture_with_subtle_gold_dust.png";
+import bgTexture from "@assets/generated_images/deep_graphite_luxury_texture_with_subtle_dark_green_undertones.png";
 
 interface MobileLayoutProps {
   children: ReactNode;
@@ -10,10 +10,10 @@ interface MobileLayoutProps {
 
 export function MobileLayout({ children, className, hideNav = false }: MobileLayoutProps) {
   return (
-    <div className="min-h-screen bg-background text-foreground relative overflow-hidden font-sans">
-      {/* Background Texture */}
+    <div className="min-h-screen bg-background text-foreground relative overflow-hidden font-sans selection:bg-primary/20">
+      {/* Background Texture - Very subtle */}
       <div 
-        className="fixed inset-0 z-0 opacity-40 pointer-events-none"
+        className="fixed inset-0 z-0 opacity-20 pointer-events-none mix-blend-overlay"
         style={{
           backgroundImage: `url(${bgTexture})`,
           backgroundSize: 'cover',
@@ -21,11 +21,11 @@ export function MobileLayout({ children, className, hideNav = false }: MobileLay
         }}
       />
       
-      {/* Overlay Gradient */}
-      <div className="fixed inset-0 z-0 bg-gradient-to-b from-background/80 via-background/90 to-background pointer-events-none" />
+      {/* Heavy Vignette */}
+      <div className="fixed inset-0 z-0 bg-radial-gradient from-transparent via-background/50 to-background pointer-events-none" />
 
       {/* Content */}
-      <main className={`relative z-10 pb-20 px-4 pt-6 ${className}`}>
+      <main className={`relative z-10 pb-24 px-6 pt-12 min-h-screen flex flex-col ${className}`}>
         {children}
       </main>
 

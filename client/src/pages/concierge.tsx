@@ -1,59 +1,55 @@
 import { MobileLayout } from "@/components/layout/MobileLayout";
-import { Send, User } from "lucide-react";
+import { Send } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
+import { motion } from "framer-motion";
 
 export default function Concierge() {
   const [messages] = useState([
-    { id: 1, text: "Добрый вечер, Виктор. Ваша бронь в 'Semifreddo' подтверждена на 20:00.", sender: "agent", time: "18:30" },
-    { id: 2, text: "Благодарю, Александр. Подготовьте трансфер к этому времени.", sender: "user", time: "18:35" },
-    { id: 3, text: "Принято. Maybach S-Class (о001оо) будет ожидать вас у офиса в 19:30.", sender: "agent", time: "18:36" },
+    { id: 1, text: "Подготовьте борт на 18:00.", sender: "user", time: "14:20" },
+    { id: 2, text: "Принято. Gulfstream G650, Внуково-3.", sender: "agent", time: "14:25" },
+    { id: 3, text: "Подтверждаю.", sender: "user", time: "14:28" },
+    { id: 4, text: "Организовано. Трансфер ожидает.", sender: "agent", time: "14:30" },
   ]);
 
   return (
-    <MobileLayout className="h-screen flex flex-col !pb-0" hideNav={true}>
-      <div className="flex items-center gap-3 mb-6 border-b border-white/5 pb-4">
-        <div className="h-10 w-10 rounded-full bg-primary/20 flex items-center justify-center border border-primary/50">
-          <User className="h-5 w-5 text-primary" />
-        </div>
-        <div>
-          <h2 className="font-display font-bold text-white">Александр</h2>
-          <div className="flex items-center gap-1.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-green-500 animate-pulse" />
-            <span className="text-xs text-muted-foreground">Personal Concierge</span>
-          </div>
+    <MobileLayout className="!pb-0 !px-0" hideNav={false}>
+      <div className="px-6 mb-8 mt-4">
+        <h2 className="font-display text-2xl text-white tracking-wide">Консьерж</h2>
+        <div className="flex items-center gap-2 mt-1">
+          <span className="h-1 w-1 rounded-full bg-primary animate-pulse" />
+          <p className="text-[10px] uppercase tracking-[0.2em] text-white/30">Канал связи защищён</p>
         </div>
       </div>
 
-      <div className="flex-1 overflow-y-auto space-y-4 mb-20 scrollbar-hide px-2">
-        <div className="text-center text-[10px] text-muted-foreground uppercase tracking-widest my-4">Сегодня</div>
-        {messages.map((msg) => (
-          <div 
+      <div className="flex-1 overflow-y-auto space-y-6 px-6 scrollbar-hide pb-32">
+        {messages.map((msg, i) => (
+          <motion.div 
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: i * 0.1 }}
             key={msg.id} 
             className={cn(
-              "max-w-[85%] p-4 rounded-2xl text-sm leading-relaxed",
+              "max-w-[85%] text-sm font-light leading-relaxed tracking-wide",
               msg.sender === "user" 
-                ? "bg-primary/10 border border-primary/20 text-white ml-auto rounded-tr-sm" 
-                : "bg-white/5 border border-white/5 text-white/90 mr-auto rounded-tl-sm"
+                ? "ml-auto text-right text-white/90" 
+                : "mr-auto text-left text-primary/80"
             )}
           >
             <p>{msg.text}</p>
-            <p className={cn("text-[10px] mt-2 opacity-50", msg.sender === "user" ? "text-right" : "text-left")}>
-              {msg.time}
-            </p>
-          </div>
+          </motion.div>
         ))}
       </div>
 
-      <div className="fixed bottom-0 left-0 right-0 p-4 bg-background/80 backdrop-blur-xl border-t border-white/5">
-        <div className="relative">
+      <div className="fixed bottom-24 left-6 right-6">
+        <div className="relative group">
           <input 
             type="text" 
-            placeholder="Напишите сообщение..." 
-            className="w-full bg-white/5 border border-white/10 rounded-full py-3 pl-4 pr-12 text-sm text-white placeholder:text-muted-foreground focus:outline-none focus:border-primary/50"
+            placeholder="Распоряжение..." 
+            className="w-full bg-white/[0.03] border-b border-white/10 py-4 pl-0 pr-12 text-sm text-white placeholder:text-white/20 focus:outline-none focus:border-primary/30 transition-colors font-light tracking-wide rounded-none"
           />
-          <button className="absolute right-1 top-1 h-8 w-8 rounded-full bg-primary flex items-center justify-center text-black hover:scale-105 transition-transform">
-            <Send className="h-4 w-4 ml-0.5" />
+          <button className="absolute right-0 top-3 text-white/30 group-hover:text-primary transition-colors">
+            <Send className="h-4 w-4" strokeWidth={1} />
           </button>
         </div>
       </div>

@@ -9,53 +9,53 @@
   --radius-lg: 0.75rem;
   --radius-xl: 1rem;
 
-  --color-background: hsl(0 0% 5%);
-  --color-foreground: hsl(40 5% 90%);
+  --color-background: hsl(0 0% 4%);
+  --color-foreground: hsl(0 0% 90%);
   
-  --color-card: hsl(0 0% 7%);
-  --color-card-foreground: hsl(40 5% 90%);
+  --color-card: hsl(0 0% 6%);
+  --color-card-foreground: hsl(0 0% 90%);
   
-  --color-popover: hsl(0 0% 7%);
-  --color-popover-foreground: hsl(40 5% 90%);
+  --color-popover: hsl(0 0% 5%);
+  --color-popover-foreground: hsl(0 0% 90%);
   
-  --color-primary: hsl(46 65% 52%); /* Gold */
-  --color-primary-foreground: hsl(0 0% 5%);
+  --color-primary: hsl(140 30% 25%); /* Deep Dark Green */
+  --color-primary-foreground: hsl(0 0% 95%);
   
-  --color-secondary: hsl(0 0% 12%);
-  --color-secondary-foreground: hsl(40 5% 90%);
+  --color-secondary: hsl(0 0% 10%);
+  --color-secondary-foreground: hsl(0 0% 80%);
   
-  --color-muted: hsl(0 0% 15%);
-  --color-muted-foreground: hsl(0 0% 60%);
+  --color-muted: hsl(0 0% 12%);
+  --color-muted-foreground: hsl(0 0% 50%);
   
-  --color-accent: hsl(46 65% 52%);
-  --color-accent-foreground: hsl(0 0% 5%);
+  --color-accent: hsl(0 0% 15%);
+  --color-accent-foreground: hsl(0 0% 95%);
   
   --color-destructive: hsl(0 60% 30%);
   --color-destructive-foreground: hsl(0 0% 98%);
   
-  --color-border: hsl(0 0% 15%);
-  --color-input: hsl(0 0% 15%);
-  --color-ring: hsl(46 65% 52%);
+  --color-border: hsl(0 0% 10%);
+  --color-input: hsl(0 0% 10%);
+  --color-ring: hsl(140 30% 20%);
   
-  --color-chart-1: hsl(46 65% 52%);
+  --color-chart-1: hsl(140 30% 30%);
   --color-chart-2: hsl(0 0% 80%);
   --color-chart-3: hsl(0 0% 60%);
   --color-chart-4: hsl(0 0% 40%);
   --color-chart-5: hsl(0 0% 20%);
   
-  --color-sidebar: hsl(0 0% 5%);
-  --color-sidebar-foreground: hsl(40 5% 90%);
-  --color-sidebar-primary: hsl(46 65% 52%);
-  --color-sidebar-primary-foreground: hsl(0 0% 5%);
-  --color-sidebar-accent: hsl(0 0% 12%);
-  --color-sidebar-accent-foreground: hsl(40 5% 90%);
-  --color-sidebar-border: hsl(0 0% 15%);
-  --color-sidebar-ring: hsl(46 65% 52%);
+  --color-sidebar: hsl(0 0% 4%);
+  --color-sidebar-foreground: hsl(0 0% 90%);
+  --color-sidebar-primary: hsl(140 30% 25%);
+  --color-sidebar-primary-foreground: hsl(0 0% 95%);
+  --color-sidebar-accent: hsl(0 0% 10%);
+  --color-sidebar-accent-foreground: hsl(0 0% 90%);
+  --color-sidebar-border: hsl(0 0% 10%);
+  --color-sidebar-ring: hsl(140 30% 20%);
 
   --font-display: "Cinzel", serif;
-  --font-sans: "Montserrat", sans-serif;
+  --font-sans: "Manrope", sans-serif;
   
-  --radius: 0.5rem;
+  --radius: 0rem; /* Sharp corners for brutalist/serious look */
 }
 
 @layer base {
@@ -63,40 +63,32 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground font-sans antialiased selection:bg-primary/20 selection:text-primary;
+    @apply bg-background text-foreground font-sans antialiased selection:bg-primary/20 selection:text-white;
   }
   h1, h2, h3, h4, h5, h6 {
-    @apply font-display tracking-tight text-white;
+    @apply font-display tracking-tight text-white font-normal;
   }
 }
 
 @layer utilities {
-  .text-gold {
-    @apply text-[hsl(46_65%_52%)];
+  .text-private-green {
+    @apply text-[hsl(140_30%_35%)];
   }
-  .bg-gold {
-    @apply bg-[hsl(46_65%_52%)];
-  }
-  .border-gold {
-    @apply border-[hsl(46_65%_52%)];
+  .bg-private-green {
+    @apply bg-[hsl(140_30%_25%)];
   }
   
   .glass-card {
-    @apply bg-card/60 backdrop-blur-md border border-white/5 shadow-xl;
+    @apply bg-white/[0.02] backdrop-blur-sm border border-white/[0.03];
   }
   
-  .gold-gradient-text {
-    background: linear-gradient(135deg, #FBF5B7 0%, #BF953F 25%, #AA771C 50%, #BF953F 75%, #FBF5B7 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    background-size: 200% auto;
-    animation: shine 5s linear infinite;
+  /* Subtle fade in for page loads */
+  .fade-in {
+    animation: fadeIn 1s ease-out forwards;
   }
-
-  @keyframes shine {
-    to {
-      background-position: 200% center;
-    }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 }

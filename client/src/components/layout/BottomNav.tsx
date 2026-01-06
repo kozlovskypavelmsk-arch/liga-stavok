@@ -1,36 +1,36 @@
 import { Link, useLocation } from "wouter";
-import { Home, Crown, MessageSquare, Calendar, User } from "lucide-react";
+import { MessageSquare, Crown, Calendar, User } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export function BottomNav() {
   const [location] = useLocation();
 
   const navItems = [
-    { href: "/", icon: Home, label: "Главная" },
-    { href: "/privileges", icon: Crown, label: "Привилегии" },
-    { href: "/concierge", icon: MessageSquare, label: "Консьерж" },
+    { href: "/", icon: User, label: "Доступ" },
+    { href: "/privileges", icon: Crown, label: "Возможности" },
     { href: "/events", icon: Calendar, label: "События" },
+    { href: "/concierge", icon: MessageSquare, label: "Консьерж" },
   ];
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-white/5 bg-background/80 backdrop-blur-lg pb-safe">
-      <div className="flex items-center justify-around h-16 px-2">
+    <nav className="fixed bottom-0 left-0 right-0 z-50 pb-safe pt-4 bg-gradient-to-t from-black via-black/90 to-transparent">
+      <div className="flex items-center justify-center gap-12 h-16">
         {navItems.map((item) => {
           const isActive = location === item.href;
           return (
             <Link key={item.href} href={item.href}>
-              <a className={cn(
-                "flex flex-col items-center justify-center space-y-1 w-16 transition-all duration-300",
-                isActive ? "text-primary scale-110" : "text-muted-foreground hover:text-foreground"
-              )}>
+              <a className="group flex flex-col items-center justify-center w-12 cursor-pointer">
                 <item.icon 
                   className={cn(
-                    "h-6 w-6 transition-all duration-300",
-                    isActive && "drop-shadow-[0_0_8px_rgba(212,175,55,0.5)]"
+                    "h-5 w-5 transition-all duration-500",
+                    isActive ? "text-primary opacity-100" : "text-white/20 group-hover:text-white/40"
                   )} 
-                  strokeWidth={isActive ? 2.5 : 1.5}
+                  strokeWidth={1}
                 />
-                <span className="text-[10px] font-medium tracking-wide">{item.label}</span>
+                <span className={cn(
+                  "h-0.5 w-0.5 rounded-full mt-2 transition-all duration-500",
+                  isActive ? "bg-primary opacity-100" : "bg-transparent opacity-0"
+                )} />
               </a>
             </Link>
           );

@@ -1,75 +1,45 @@
 import { MobileLayout } from "@/components/layout/MobileLayout";
 import { StatusCard } from "@/components/dashboard/StatusCard";
-import { PrivilegeCard } from "@/components/privileges/PrivilegeCard";
-import { Bell, ChevronRight, Gem, Plane, Utensils } from "lucide-react";
+import { motion } from "framer-motion";
 import { Link } from "wouter";
 
 export default function Home() {
   return (
-    <MobileLayout>
-      {/* Header */}
-      <div className="flex justify-between items-center mb-8 pt-2">
-        <div className="flex items-center gap-2">
-          <div className="h-8 w-8 rounded-full bg-gradient-to-tr from-primary to-yellow-200 p-[1px]">
-            <div className="h-full w-full rounded-full bg-black flex items-center justify-center">
-              <span className="font-display font-bold text-primary text-xs">VP</span>
-            </div>
-          </div>
-          <span className="text-sm font-medium text-white/90">Viktor P.</span>
-        </div>
-        <button className="relative p-2 text-white/70 hover:text-white">
-          <Bell className="h-5 w-5" />
-          <span className="absolute top-2 right-2 h-2 w-2 rounded-full bg-primary animate-pulse" />
-        </button>
-      </div>
-
-      {/* Main Status */}
-      <div className="mb-10">
+    <MobileLayout className="justify-center !pb-0">
+      
+      {/* Central Status Block */}
+      <div className="flex-1 flex flex-col justify-center items-center -mt-20">
         <StatusCard />
-      </div>
-
-      {/* Quick Actions */}
-      <div className="grid grid-cols-2 gap-3 mb-10">
-        <button className="p-4 rounded-xl bg-card/50 border border-white/5 flex flex-col items-center gap-2 hover:bg-card/80 transition-colors">
-          <div className="h-10 w-10 rounded-full bg-white/5 flex items-center justify-center text-primary">
-            <Gem className="h-5 w-5" />
-          </div>
-          <span className="text-xs text-white/80">Мои бонусы</span>
-        </button>
-        <button className="p-4 rounded-xl bg-card/50 border border-white/5 flex flex-col items-center gap-2 hover:bg-card/80 transition-colors">
-          <div className="h-10 w-10 rounded-full bg-white/5 flex items-center justify-center text-primary">
-            <span className="font-display font-bold text-lg">C</span>
-          </div>
-          <span className="text-xs text-white/80">Консьерж</span>
-        </button>
-      </div>
-
-      {/* Featured Privileges */}
-      <div className="mb-8">
-        <div className="flex justify-between items-center mb-4">
-          <h3 className="font-display font-bold text-lg text-white">Доступные привилегии</h3>
-          <Link href="/privileges">
-            <a className="text-xs text-primary hover:text-primary/80 flex items-center gap-1">
-              Все <ChevronRight className="h-3 w-3" />
-            </a>
-          </Link>
-        </div>
         
-        <div className="space-y-4">
-          <PrivilegeCard 
-            title="White Rabbit Private Dinner" 
-            category="Рестораны"
-            icon={Utensils}
-            status="Platinum"
-          />
-          <PrivilegeCard 
-            title="Бизнес-джет Москва — Ницца" 
-            category="Авиация"
-            icon={Plane}
-            status="Black"
-          />
-        </div>
+        <motion.p 
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 2, duration: 1.5 }}
+          className="text-center text-sm font-serif italic text-white/40 mt-8 max-w-[200px] leading-relaxed"
+        >
+          "Тишина — это высшая форма власти."
+        </motion.p>
       </div>
+
+      {/* Bottom Minimal Actions */}
+      <motion.div 
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 2.5, duration: 1 }}
+        className="fixed bottom-32 left-0 right-0 flex justify-center gap-12"
+      >
+        <Link href="/concierge">
+          <a className="text-[10px] uppercase tracking-[0.2em] text-white/30 hover:text-primary transition-colors duration-500">
+            Консьерж
+          </a>
+        </Link>
+        <Link href="/privileges">
+          <a className="text-[10px] uppercase tracking-[0.2em] text-white/30 hover:text-primary transition-colors duration-500">
+            Возможности
+          </a>
+        </Link>
+      </motion.div>
+
     </MobileLayout>
   );
 }

@@ -1,58 +1,70 @@
 import { MobileLayout } from "@/components/layout/MobileLayout";
-import { PrivilegeCard } from "@/components/privileges/PrivilegeCard";
-import { Film, Plane, Sparkles, Utensils } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+
+interface CapabilityProps {
+  label: string;
+  description?: string;
+  isLocked?: boolean;
+}
+
+function Capability({ label, description, isLocked }: CapabilityProps) {
+  return (
+    <div className={`group py-8 border-b border-white/[0.05] flex items-start justify-between ${isLocked ? 'opacity-30' : 'opacity-100'}`}>
+      <div>
+        <h3 className="text-lg font-display text-white mb-2 tracking-wide group-hover:text-primary transition-colors duration-500">
+          {label}
+        </h3>
+        {description && (
+          <p className="text-xs text-white/40 font-light tracking-wide max-w-[80%] leading-relaxed">
+            {description}
+          </p>
+        )}
+      </div>
+      {!isLocked && (
+        <ArrowRight className="h-4 w-4 text-white/20 group-hover:text-primary transition-colors duration-500 mt-1" strokeWidth={1} />
+      )}
+    </div>
+  );
+}
 
 export default function Privileges() {
-  const categories = ["Все", "Рестораны", "Отели", "Авто", "События"];
-
   return (
     <MobileLayout>
-      <h1 className="text-3xl font-display font-bold text-white mb-2">Привилегии</h1>
-      <p className="text-sm text-muted-foreground mb-6">Эксклюзивные предложения для вашего статуса</p>
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1 }}
+      >
+        <h1 className="text-2xl font-display text-white mb-12 tracking-wide">Возможности</h1>
 
-      {/* Categories */}
-      <div className="flex gap-2 overflow-x-auto pb-4 mb-4 scrollbar-hide">
-        {categories.map((cat, i) => (
-          <button 
-            key={cat} 
-            className={`px-4 py-2 rounded-full text-xs font-medium whitespace-nowrap transition-colors border ${
-              i === 0 
-                ? "bg-primary text-black border-primary font-bold" 
-                : "bg-transparent text-white/70 border-white/10 hover:border-white/30 hover:text-white"
-            }`}
-          >
-            {cat}
-          </button>
-        ))}
-      </div>
+        <div className="space-y-2">
+          <Capability 
+            label="Личная авиация" 
+            description="Приоритетный доступ к флоту Gulfstream и Bombardier без ожидания слотов." 
+          />
+          <Capability 
+            label="Закрытые инвестиции" 
+            description="Доступ к раундам pre-IPO и закрытым клубом венчурного капитала." 
+          />
+          <Capability 
+            label="Особые поручения" 
+            description="Решение нестандартных задач через главу консьерж-службы." 
+          />
+          <Capability 
+            label="Недоступно" 
+            isLocked 
+          />
+           <Capability 
+            label="Недоступно" 
+            isLocked 
+          />
+        </div>
 
-      {/* Grid */}
-      <div className="grid gap-4">
-        <PrivilegeCard 
-          title="White Rabbit Private Dinner" 
-          category="Рестораны"
-          icon={Utensils}
-          status="Platinum Access"
-        />
-        <PrivilegeCard 
-          title="Бизнес-джет Москва — Дубай" 
-          category="Авиация"
-          icon={Plane}
-          status="Black Only"
-        />
-        <PrivilegeCard 
-          title="Barvikha Luxury Spa" 
-          category="SPA & Wellness"
-          icon={Sparkles}
-          status="Gold+"
-        />
-         <PrivilegeCard 
-          title="Кинотеатр «Москва»" 
-          category="Кино"
-          icon={Film}
-          status="Platinum"
-        />
-      </div>
+        <p className="fixed bottom-32 text-[10px] text-white/20 uppercase tracking-[0.2em] w-full text-center left-0">
+          Полный список скрыт
+        </p>
+      </motion.div>
     </MobileLayout>
   );
 }
