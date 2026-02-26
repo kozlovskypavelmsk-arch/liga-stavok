@@ -10,25 +10,25 @@ interface ContentCard {
 const newsCards: ContentCard[] = [
   {
     id: 1,
-    title: "Летний сезон",
-    subtitle: "Открытие сезона 2026",
+    title: "Летний\nсезон",
+    subtitle: "Открытие 2026",
     cover: "linear-gradient(160deg, #1a3a2a 0%, #2d4436 40%, #1a2f22 70%, #0d1f15 100%)",
   },
   {
     id: 2,
-    title: "Новые партнёры",
-    subtitle: "12 новых заведений",
+    title: "Новые\nпартнёры",
+    subtitle: "12 заведений",
     cover: "linear-gradient(200deg, #2a2a2a 0%, #1e3328 35%, #2d4436 65%, #1a2820 100%)",
   },
   {
     id: 3,
-    title: "Консьерж 24/7",
-    subtitle: "Обновление сервиса",
+    title: "Консьерж\n24/7",
+    subtitle: "Обновление",
     cover: "linear-gradient(140deg, #0d1f15 0%, #1a3a2a 50%, #2a3a30 80%, #1a2520 100%)",
   },
   {
     id: 4,
-    title: "ICON статус",
+    title: "ICON\nстатус",
     subtitle: "Новый уровень",
     cover: "linear-gradient(180deg, #2d4436 0%, #1a2f22 30%, #0d1a12 70%, #1e3328 100%)",
   },
@@ -62,39 +62,32 @@ export function ContentCards() {
             data-testid={`card-content-${card.id}`}
           >
             <div
-              className="w-36 h-36 rounded-2xl flex flex-col justify-end relative overflow-hidden cursor-pointer active:scale-95 transition-transform duration-200"
+              className="w-[130px] h-[130px] rounded-3xl flex flex-col justify-end relative overflow-hidden cursor-pointer active:scale-95 transition-transform duration-200"
               style={{
                 background: card.cover,
-                border: "1px solid rgba(255,255,255,0.06)",
-                boxShadow: "0 8px 32px rgba(0,0,0,0.3)",
+                border: "2px solid rgba(45,68,54,0.7)",
+                boxShadow: "0 8px 32px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.05)",
               }}
             >
               <div
-                className="absolute inset-0 rounded-2xl pointer-events-none"
+                className="absolute inset-0 rounded-3xl pointer-events-none"
                 style={{
-                  background: "radial-gradient(circle at 30% 20%, rgba(255,255,255,0.04) 0%, transparent 60%)",
+                  background: "radial-gradient(circle at 30% 20%, rgba(255,255,255,0.06) 0%, transparent 50%)",
                 }}
               />
 
               <div
-                className="absolute inset-0 rounded-2xl pointer-events-none"
+                className="absolute inset-0 rounded-3xl pointer-events-none"
                 style={{
-                  background: "linear-gradient(to top, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.1) 50%, transparent 100%)",
-                }}
-              />
-
-              <div
-                className="absolute top-0 left-0 right-0 h-[1px] rounded-t-2xl pointer-events-none"
-                style={{
-                  background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent)",
+                  background: "linear-gradient(to top, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.05) 60%, transparent 100%)",
                 }}
               />
 
               <div className="relative z-10 p-4">
-                <h3 className="text-white text-sm font-display tracking-wide leading-tight">
+                <h3 className="text-white text-[15px] font-bold leading-[1.15] whitespace-pre-line">
                   {card.title}
                 </h3>
-                <p className="text-white/40 text-[10px] uppercase tracking-[0.15em] mt-1 font-sans">
+                <p className="text-white/40 text-[9px] uppercase tracking-[0.15em] mt-1.5 font-sans">
                   {card.subtitle}
                 </p>
               </div>
