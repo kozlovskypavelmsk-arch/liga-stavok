@@ -63,7 +63,7 @@ export function DetailModal({ isOpen, onClose, image, title, children }: DetailM
               </div>
             </div>
 
-            <div className="fixed bottom-8 left-6 right-6 z-[60]">
+            <div className="fixed bottom-14 left-6 right-6 z-[60]">
               <button
                 onClick={() => {
                   onClose();
