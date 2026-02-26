@@ -1,39 +1,40 @@
 import { motion } from "framer-motion";
-import { useState } from "react";
 
 interface ContentCard {
   id: number;
+  emoji: string;
   title: string;
   subtitle: string;
-  image?: string;
 }
 
-const defaultCards: ContentCard[] = [
+const newsCards: ContentCard[] = [
   {
     id: 1,
-    title: "Рестораны",
-    subtitle: "Закрытые столы",
+    emoji: "🌴",
+    title: "Летний сезон",
+    subtitle: "Открытие сезона 2026",
   },
   {
     id: 2,
-    title: "Клубы",
-    subtitle: "VIP доступ",
+    emoji: "🤝",
+    title: "Новые партнёры",
+    subtitle: "12 новых заведений",
   },
   {
     id: 3,
-    title: "Отели",
-    subtitle: "Премиум размещение",
+    emoji: "💬",
+    title: "Консьерж 24/7",
+    subtitle: "Обновление сервиса",
   },
   {
     id: 4,
-    title: "Авиация",
-    subtitle: "Частные рейсы",
+    emoji: "👑",
+    title: "ICON статус",
+    subtitle: "Новый уровень",
   },
 ];
 
 export function ContentCards() {
-  const [cards] = useState<ContentCard[]>(defaultCards);
-
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -41,11 +42,17 @@ export function ContentCards() {
       transition={{ delay: 0.5, duration: 0.8 }}
       className="w-full mt-2"
     >
+      <div className="px-6 mb-3">
+        <span className="text-[10px] uppercase tracking-[0.25em] text-white/40 font-sans">
+          Новости
+        </span>
+      </div>
+
       <div
-        className="flex gap-3 overflow-x-auto pb-4 px-6 scrollbar-hide snap-x snap-mandatory"
+        className="flex gap-3 overflow-x-auto pb-4 px-6 snap-x snap-mandatory"
         style={{ scrollbarWidth: "none", msOverflowStyle: "none", WebkitOverflowScrolling: "touch" }}
       >
-        {cards.map((card, index) => (
+        {newsCards.map((card, index) => (
           <motion.div
             key={card.id}
             initial={{ opacity: 0, scale: 0.9 }}
@@ -55,7 +62,7 @@ export function ContentCards() {
             data-testid={`card-content-${card.id}`}
           >
             <div
-              className="w-36 h-36 rounded-2xl flex flex-col justify-end p-4 relative overflow-hidden cursor-pointer active:scale-95 transition-transform duration-200"
+              className="w-36 h-36 rounded-2xl flex flex-col justify-between p-4 relative overflow-hidden cursor-pointer active:scale-95 transition-transform duration-200"
               style={{
                 background: "linear-gradient(135deg, rgba(45,68,54,0.45) 0%, rgba(30,50,38,0.25) 100%)",
                 backdropFilter: "blur(20px)",
@@ -78,13 +85,7 @@ export function ContentCards() {
                 }}
               />
 
-              {card.image && (
-                <img
-                  src={card.image}
-                  alt={card.title}
-                  className="absolute inset-0 w-full h-full object-cover opacity-20 rounded-2xl"
-                />
-              )}
+              <span className="relative z-10 text-2xl">{card.emoji}</span>
 
               <div className="relative z-10">
                 <h3 className="text-white/90 text-sm font-display tracking-wide leading-tight">
