@@ -70,11 +70,11 @@ export function DetailModal({ isOpen, onClose, image, title, children }: DetailM
                   onClose();
                   navigate("/concierge");
                 }}
-                className="w-full py-4 rounded-2xl flex items-center justify-center gap-3 text-white/80 font-sans text-sm tracking-wide active:scale-[0.98] transition-transform duration-200 backdrop-blur-xl"
+                className="w-full py-4 rounded-2xl flex items-center justify-center gap-3 text-white/90 font-sans text-sm tracking-wide active:scale-[0.98] transition-transform duration-200 backdrop-blur-xl"
                 style={{
-                  background: "rgba(255,255,255,0.06)",
-                  border: "1px solid rgba(255,255,255,0.1)",
-                  boxShadow: "inset 0 1px 0 rgba(255,255,255,0.08), 0 8px 32px rgba(0,0,0,0.3)",
+                  background: "rgba(45,68,54,0.35)",
+                  border: "1px solid rgba(45,68,54,0.6)",
+                  boxShadow: "inset 0 1px 0 rgba(45,68,54,0.2), 0 8px 32px rgba(0,0,0,0.3)",
                 }}
                 data-testid="button-concierge-modal"
               >
