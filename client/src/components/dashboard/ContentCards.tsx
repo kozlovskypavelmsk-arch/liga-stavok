@@ -1,29 +1,14 @@
 import { motion } from "framer-motion";
-import { type ReactNode } from "react";
-
-function ClinkingGlasses() {
-  return (
-    <svg width="36" height="36" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M16 8L12 24L18 28L20 36" stroke="rgba(255,255,255,0.35)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M32 8L36 24L30 28L28 36" stroke="rgba(255,255,255,0.35)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M12 24C12 24 15 26 18 28" stroke="rgba(255,255,255,0.35)" strokeWidth="1.5" strokeLinecap="round" />
-      <path d="M36 24C36 24 33 26 30 28" stroke="rgba(255,255,255,0.35)" strokeWidth="1.5" strokeLinecap="round" />
-      <ellipse cx="14" cy="10" rx="4" ry="2" stroke="rgba(255,255,255,0.25)" strokeWidth="1" />
-      <ellipse cx="34" cy="10" rx="4" ry="2" stroke="rgba(255,255,255,0.25)" strokeWidth="1" />
-      <path d="M20 36H28" stroke="rgba(255,255,255,0.2)" strokeWidth="1.5" strokeLinecap="round" />
-      <circle cx="24" cy="18" r="2" fill="rgba(255,255,255,0.15)" />
-      <path d="M22 16L26 20" stroke="rgba(255,255,255,0.12)" strokeWidth="0.8" />
-      <path d="M26 16L22 20" stroke="rgba(255,255,255,0.12)" strokeWidth="0.8" />
-    </svg>
-  );
-}
+import storySummer from "@assets/generated_images/story_summer_season.png";
+import storyPartners from "@assets/generated_images/story_new_partners.png";
+import storyConcierge from "@assets/generated_images/story_concierge.png";
+import storyIcon from "@assets/generated_images/story_icon_status.png";
 
 interface ContentCard {
   id: number;
   title: string;
   subtitle: string;
-  cover: string;
-  icon?: ReactNode;
+  image: string;
 }
 
 const newsCards: ContentCard[] = [
@@ -31,26 +16,25 @@ const newsCards: ContentCard[] = [
     id: 1,
     title: "Летний\nсезон",
     subtitle: "Открытие 2026",
-    cover: "linear-gradient(160deg, #1a3a2a 0%, #2d4436 40%, #1a2f22 70%, #0d1f15 100%)",
-    icon: <ClinkingGlasses />,
+    image: storySummer,
   },
   {
     id: 2,
     title: "Новые\nпартнёры",
     subtitle: "12 заведений",
-    cover: "linear-gradient(200deg, #2a2a2a 0%, #1e3328 35%, #2d4436 65%, #1a2820 100%)",
+    image: storyPartners,
   },
   {
     id: 3,
     title: "Консьерж\n24/7",
     subtitle: "Обновление",
-    cover: "linear-gradient(140deg, #0d1f15 0%, #1a3a2a 50%, #2a3a30 80%, #1a2520 100%)",
+    image: storyConcierge,
   },
   {
     id: 4,
     title: "ICON\nстатус",
     subtitle: "Новый уровень",
-    cover: "linear-gradient(180deg, #2d4436 0%, #1a2f22 30%, #0d1a12 70%, #1e3328 100%)",
+    image: storyIcon,
   },
 ];
 
@@ -82,41 +66,33 @@ export function ContentCards() {
             data-testid={`card-content-${card.id}`}
           >
             <div
-              className="w-[130px] h-[130px] rounded-3xl flex flex-col justify-between relative overflow-hidden cursor-pointer active:scale-95 transition-transform duration-200"
+              className="w-[130px] h-[130px] rounded-3xl flex flex-col justify-end relative overflow-hidden cursor-pointer active:scale-95 transition-transform duration-200"
               style={{
-                background: card.cover,
                 border: "2px solid rgba(45,68,54,0.7)",
                 boxShadow: "0 8px 32px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.05)",
               }}
             >
-              <div
-                className="absolute inset-0 rounded-3xl pointer-events-none"
-                style={{
-                  background: "radial-gradient(circle at 30% 20%, rgba(255,255,255,0.06) 0%, transparent 50%)",
-                }}
+              <img
+                src={card.image}
+                alt={card.title}
+                className="absolute inset-0 w-full h-full object-cover rounded-3xl"
               />
 
               <div
                 className="absolute inset-0 rounded-3xl pointer-events-none"
                 style={{
-                  background: "linear-gradient(to top, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.05) 60%, transparent 100%)",
+                  background: "linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 40%, rgba(0,0,0,0.05) 70%, transparent 100%)",
                 }}
               />
 
-              <div className="relative z-10 p-4 pb-0">
-                <h3 className="text-white text-[15px] font-bold leading-[1.15] whitespace-pre-line">
+              <div className="relative z-10 p-4">
+                <h3 className="text-white text-[15px] font-bold leading-[1.15] whitespace-pre-line drop-shadow-lg">
                   {card.title}
                 </h3>
-                <p className="text-white/40 text-[9px] uppercase tracking-[0.15em] mt-1.5 font-sans">
+                <p className="text-white/50 text-[9px] uppercase tracking-[0.15em] mt-1.5 font-sans drop-shadow-md">
                   {card.subtitle}
                 </p>
               </div>
-
-              {card.icon && (
-                <div className="relative z-10 flex justify-end p-3 pt-0">
-                  {card.icon}
-                </div>
-              )}
             </div>
           </motion.div>
         ))}
