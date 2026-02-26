@@ -57,17 +57,17 @@ export function ContentCards() {
             <div
               className="w-36 h-36 rounded-2xl flex flex-col justify-end p-4 relative overflow-hidden cursor-pointer active:scale-95 transition-transform duration-200"
               style={{
-                background: "linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 100%)",
+                background: "linear-gradient(135deg, rgba(45,68,54,0.45) 0%, rgba(30,50,38,0.25) 100%)",
                 backdropFilter: "blur(20px)",
                 WebkitBackdropFilter: "blur(20px)",
-                border: "1px solid rgba(255,255,255,0.12)",
-                boxShadow: "inset 0 1px 1px rgba(255,255,255,0.1), inset 0 -1px 1px rgba(0,0,0,0.1), 0 8px 32px rgba(0,0,0,0.2)",
+                border: "1px solid rgba(45,68,54,0.3)",
+                boxShadow: "inset 0 1px 1px rgba(255,255,255,0.08), inset 0 -1px 1px rgba(0,0,0,0.1), 0 8px 32px rgba(0,0,0,0.2)",
               }}
             >
               <div
                 className="absolute inset-0 rounded-2xl pointer-events-none"
                 style={{
-                  background: "linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 50%, rgba(255,255,255,0.03) 100%)",
+                  background: "linear-gradient(135deg, rgba(45,68,54,0.2) 0%, transparent 50%, rgba(255,255,255,0.03) 100%)",
                 }}
               />
 
