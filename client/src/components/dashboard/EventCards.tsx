@@ -1,5 +1,9 @@
 import { motion } from "framer-motion";
 import { MapPin, Clock } from "lucide-react";
+import imgDinner from "@assets/generated_images/event_dinner.png";
+import imgBall from "@assets/generated_images/event_summer_ball.png";
+import imgPoker from "@assets/generated_images/event_poker.png";
+import imgPremiere from "@assets/generated_images/event_premiere.png";
 
 interface EventCard {
   id: number;
@@ -7,7 +11,7 @@ interface EventCard {
   date: string;
   location: string;
   description: string;
-  cover: string;
+  image: string;
 }
 
 const events: EventCard[] = [
@@ -17,7 +21,7 @@ const events: EventCard[] = [
     date: "15 марта",
     location: "Москва",
     description: "Гастрономический вечер для участников клуба с шеф-поваром",
-    cover: "linear-gradient(135deg, #1a3a2a 0%, #2d4436 50%, #1a2f22 100%)",
+    image: imgDinner,
   },
   {
     id: 2,
@@ -25,7 +29,7 @@ const events: EventCard[] = [
     date: "21 июня",
     location: "Сочи",
     description: "Главное событие сезона — 300 гостей, закрытая локация",
-    cover: "linear-gradient(135deg, #0d1f15 0%, #1e3328 40%, #2d4436 100%)",
+    image: imgBall,
   },
   {
     id: 3,
@@ -33,7 +37,7 @@ const events: EventCard[] = [
     date: "10 апреля",
     location: "Москва",
     description: "Эксклюзивный турнир для участников со статусом BLACK и выше",
-    cover: "linear-gradient(135deg, #2a2a2a 0%, #1a3a2a 50%, #0d1f15 100%)",
+    image: imgPoker,
   },
   {
     id: 4,
@@ -41,7 +45,7 @@ const events: EventCard[] = [
     date: "5 мая",
     location: "Кинотеатр «Москва»",
     description: "Закрытый показ и afterparty для членов клуба",
-    cover: "linear-gradient(135deg, #1e3328 0%, #2d4436 40%, #1a2820 100%)",
+    image: imgPremiere,
   },
 ];
 
@@ -73,45 +77,41 @@ export function EventCards() {
             data-testid={`card-event-${card.id}`}
           >
             <div
-              className="w-[75vw] h-44 rounded-2xl flex flex-col justify-between p-5 relative overflow-hidden cursor-pointer active:scale-[0.98] transition-transform duration-200"
+              className="w-[75vw] h-44 rounded-2xl flex flex-col justify-between relative overflow-hidden cursor-pointer active:scale-[0.98] transition-transform duration-200"
               style={{
-                background: card.cover,
-                backdropFilter: "blur(20px)",
-                WebkitBackdropFilter: "blur(20px)",
-                border: "1px solid rgba(45,68,54,0.3)",
-                boxShadow: "inset 0 1px 1px rgba(255,255,255,0.08), inset 0 -1px 1px rgba(0,0,0,0.1), 0 8px 32px rgba(0,0,0,0.2)",
+                border: "1px solid rgba(255,255,255,0.08)",
+                boxShadow: "0 8px 32px rgba(0,0,0,0.3)",
               }}
             >
+              <img
+                src={card.image}
+                alt={card.title}
+                className="absolute inset-0 w-full h-full object-cover rounded-2xl"
+              />
+
               <div
                 className="absolute inset-0 rounded-2xl pointer-events-none"
                 style={{
-                  background: "linear-gradient(135deg, rgba(45,68,54,0.2) 0%, transparent 50%, rgba(255,255,255,0.03) 100%)",
+                  background: "linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.35) 45%, rgba(0,0,0,0.1) 70%, transparent 100%)",
                 }}
               />
 
-              <div
-                className="absolute top-0 left-0 right-0 h-[1px] rounded-t-2xl pointer-events-none"
-                style={{
-                  background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent)",
-                }}
-              />
-
-              <div className="relative z-10 flex items-center gap-4">
-                <div className="flex items-center gap-1.5 text-white/35">
+              <div className="relative z-10 flex items-center gap-4 p-5 pb-0">
+                <div className="flex items-center gap-1.5 text-white/50">
                   <Clock className="h-3.5 w-3.5" strokeWidth={1.2} />
-                  <span className="text-[11px] font-sans">{card.date}</span>
+                  <span className="text-[11px] font-sans drop-shadow-md">{card.date}</span>
                 </div>
-                <div className="flex items-center gap-1.5 text-white/35">
+                <div className="flex items-center gap-1.5 text-white/50">
                   <MapPin className="h-3.5 w-3.5" strokeWidth={1.2} />
-                  <span className="text-[11px] font-sans">{card.location}</span>
+                  <span className="text-[11px] font-sans drop-shadow-md">{card.location}</span>
                 </div>
               </div>
 
-              <div className="relative z-10">
-                <h3 className="text-white/90 text-lg font-display tracking-wide leading-tight">
+              <div className="relative z-10 p-5 pt-0">
+                <h3 className="text-white text-lg font-display tracking-wide leading-tight drop-shadow-lg">
                   {card.title}
                 </h3>
-                <p className="text-white/35 text-xs mt-1.5 font-sans leading-relaxed">
+                <p className="text-white/50 text-xs mt-1.5 font-sans leading-relaxed drop-shadow-md">
                   {card.description}
                 </p>
               </div>
