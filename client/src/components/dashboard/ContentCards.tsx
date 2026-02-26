@@ -1,10 +1,29 @@
 import { motion } from "framer-motion";
+import { type ReactNode } from "react";
+
+function ClinkingGlasses() {
+  return (
+    <svg width="36" height="36" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M16 8L12 24L18 28L20 36" stroke="rgba(255,255,255,0.35)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M32 8L36 24L30 28L28 36" stroke="rgba(255,255,255,0.35)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M12 24C12 24 15 26 18 28" stroke="rgba(255,255,255,0.35)" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M36 24C36 24 33 26 30 28" stroke="rgba(255,255,255,0.35)" strokeWidth="1.5" strokeLinecap="round" />
+      <ellipse cx="14" cy="10" rx="4" ry="2" stroke="rgba(255,255,255,0.25)" strokeWidth="1" />
+      <ellipse cx="34" cy="10" rx="4" ry="2" stroke="rgba(255,255,255,0.25)" strokeWidth="1" />
+      <path d="M20 36H28" stroke="rgba(255,255,255,0.2)" strokeWidth="1.5" strokeLinecap="round" />
+      <circle cx="24" cy="18" r="2" fill="rgba(255,255,255,0.15)" />
+      <path d="M22 16L26 20" stroke="rgba(255,255,255,0.12)" strokeWidth="0.8" />
+      <path d="M26 16L22 20" stroke="rgba(255,255,255,0.12)" strokeWidth="0.8" />
+    </svg>
+  );
+}
 
 interface ContentCard {
   id: number;
   title: string;
   subtitle: string;
   cover: string;
+  icon?: ReactNode;
 }
 
 const newsCards: ContentCard[] = [
@@ -13,6 +32,7 @@ const newsCards: ContentCard[] = [
     title: "Летний\nсезон",
     subtitle: "Открытие 2026",
     cover: "linear-gradient(160deg, #1a3a2a 0%, #2d4436 40%, #1a2f22 70%, #0d1f15 100%)",
+    icon: <ClinkingGlasses />,
   },
   {
     id: 2,
@@ -62,7 +82,7 @@ export function ContentCards() {
             data-testid={`card-content-${card.id}`}
           >
             <div
-              className="w-[130px] h-[130px] rounded-3xl flex flex-col justify-end relative overflow-hidden cursor-pointer active:scale-95 transition-transform duration-200"
+              className="w-[130px] h-[130px] rounded-3xl flex flex-col justify-between relative overflow-hidden cursor-pointer active:scale-95 transition-transform duration-200"
               style={{
                 background: card.cover,
                 border: "2px solid rgba(45,68,54,0.7)",
@@ -83,7 +103,7 @@ export function ContentCards() {
                 }}
               />
 
-              <div className="relative z-10 p-4">
+              <div className="relative z-10 p-4 pb-0">
                 <h3 className="text-white text-[15px] font-bold leading-[1.15] whitespace-pre-line">
                   {card.title}
                 </h3>
@@ -91,6 +111,12 @@ export function ContentCards() {
                   {card.subtitle}
                 </p>
               </div>
+
+              {card.icon && (
+                <div className="relative z-10 flex justify-end p-3 pt-0">
+                  {card.icon}
+                </div>
+              )}
             </div>
           </motion.div>
         ))}
