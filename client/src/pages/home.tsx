@@ -6,7 +6,7 @@ import { Link } from "wouter";
 
 export default function Home() {
   return (
-    <MobileLayout className="!pb-0 !pt-12">
+    <MobileLayout className="!pb-0 !pt-20">
 
       <StatusCard />
 
