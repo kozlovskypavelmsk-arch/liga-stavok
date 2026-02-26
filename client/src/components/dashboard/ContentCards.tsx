@@ -6,7 +6,6 @@ interface ContentCard {
   title: string;
   subtitle: string;
   image?: string;
-  gradient: string;
 }
 
 const defaultCards: ContentCard[] = [
@@ -14,25 +13,21 @@ const defaultCards: ContentCard[] = [
     id: 1,
     title: "Рестораны",
     subtitle: "Закрытые столы",
-    gradient: "from-[#2d4436]/80 to-[#1a2b20]/90",
   },
   {
     id: 2,
     title: "Клубы",
     subtitle: "VIP доступ",
-    gradient: "from-[#2a3a2e]/80 to-[#1c2420]/90",
   },
   {
     id: 3,
     title: "Отели",
     subtitle: "Премиум размещение",
-    gradient: "from-[#2d3a34]/80 to-[#1a2420]/90",
   },
   {
     id: 4,
     title: "Авиация",
     subtitle: "Частные рейсы",
-    gradient: "from-[#283832]/80 to-[#1a2820]/90",
   },
 ];
 
@@ -60,23 +55,42 @@ export function ContentCards() {
             data-testid={`card-content-${card.id}`}
           >
             <div
-              className={`w-36 h-36 rounded-2xl bg-gradient-to-br ${card.gradient} border border-white/[0.06] backdrop-blur-sm flex flex-col justify-end p-4 relative overflow-hidden cursor-pointer active:scale-95 transition-transform duration-200`}
+              className="w-36 h-36 rounded-2xl flex flex-col justify-end p-4 relative overflow-hidden cursor-pointer active:scale-95 transition-transform duration-200"
+              style={{
+                background: "linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 100%)",
+                backdropFilter: "blur(20px)",
+                WebkitBackdropFilter: "blur(20px)",
+                border: "1px solid rgba(255,255,255,0.12)",
+                boxShadow: "inset 0 1px 1px rgba(255,255,255,0.1), inset 0 -1px 1px rgba(0,0,0,0.1), 0 8px 32px rgba(0,0,0,0.2)",
+              }}
             >
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+              <div
+                className="absolute inset-0 rounded-2xl pointer-events-none"
+                style={{
+                  background: "linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 50%, rgba(255,255,255,0.03) 100%)",
+                }}
+              />
+
+              <div
+                className="absolute top-0 left-0 right-0 h-[1px] rounded-t-2xl pointer-events-none"
+                style={{
+                  background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent)",
+                }}
+              />
 
               {card.image && (
                 <img
                   src={card.image}
                   alt={card.title}
-                  className="absolute inset-0 w-full h-full object-cover opacity-30 rounded-2xl"
+                  className="absolute inset-0 w-full h-full object-cover opacity-20 rounded-2xl"
                 />
               )}
 
               <div className="relative z-10">
-                <h3 className="text-white text-sm font-display tracking-wide leading-tight">
+                <h3 className="text-white/90 text-sm font-display tracking-wide leading-tight">
                   {card.title}
                 </h3>
-                <p className="text-white/40 text-[10px] uppercase tracking-[0.15em] mt-1 font-sans">
+                <p className="text-white/30 text-[10px] uppercase tracking-[0.15em] mt-1 font-sans">
                   {card.subtitle}
                 </p>
               </div>
