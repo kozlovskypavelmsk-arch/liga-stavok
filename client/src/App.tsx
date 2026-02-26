@@ -51,6 +51,11 @@ function App() {
       } catch (e) {
         console.log("Fullscreen not supported or failed");
       }
+      try {
+        tg.disableVerticalSwipes();
+      } catch (e) {
+        console.log("disableVerticalSwipes not supported");
+      }
       
       tg.setHeaderColor('#0a0a0a');
       tg.setBackgroundColor('#0a0a0a');
