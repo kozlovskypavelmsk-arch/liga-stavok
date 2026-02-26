@@ -1,27 +1,28 @@
 import { MobileLayout } from "@/components/layout/MobileLayout";
 import { StatusCard } from "@/components/dashboard/StatusCard";
+import { ContentCards } from "@/components/dashboard/ContentCards";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 
 export default function Home() {
   return (
-    <MobileLayout className="justify-center !pb-0">
+    <MobileLayout className="!pb-0">
       
-      {/* Central Status Block */}
-      <div className="flex-1 flex flex-col justify-center items-center -mt-20">
+      <div className="flex-1 flex flex-col items-center pt-12">
         <StatusCard />
         
         <motion.p 
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 2, duration: 1.5 }}
-          className="text-center text-sm font-serif italic text-white/40 mt-8 max-w-[200px] leading-relaxed"
+          className="text-center text-sm font-serif italic text-white/40 mt-4 max-w-[200px] leading-relaxed"
         >
           "Тишина — это высшая форма власти."
         </motion.p>
+
+        <ContentCards />
       </div>
 
-      {/* Bottom Minimal Actions */}
       <motion.div 
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
