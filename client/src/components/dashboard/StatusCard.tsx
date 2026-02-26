@@ -6,44 +6,42 @@ export function StatusCard() {
 
   if (isLoading) {
     return (
-      <div className="w-full flex flex-col items-center justify-center py-12">
-        <div className="animate-pulse">
-          <div className="h-12 w-32 bg-white/5 mb-4 rounded"></div>
+      <div className="w-full px-6 py-4">
+        <div className="animate-pulse flex items-center justify-between">
+          <div className="h-6 w-24 bg-white/5 rounded" />
+          <div className="h-4 w-20 bg-white/5 rounded" />
         </div>
       </div>
     );
   }
 
   return (
-    <motion.div 
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 1.2 }}
-      className="w-full flex flex-col items-center justify-center py-12"
+    <motion.div
+      initial={{ opacity: 0, y: -10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.8 }}
+      className="w-full px-6 py-4"
+      data-testid="status-bar"
     >
-      <div className="text-center space-y-6">
-        <motion.div 
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5, duration: 1 }}
-        >
-          <span className="block text-xs uppercase tracking-[0.3em] text-white/50 mb-2 font-sans font-light">
-            Статус подтверждён
-          </span>
-          <h1 className="text-5xl md:text-6xl font-display font-medium text-white tracking-wide">
+      <div className="flex items-center justify-between">
+        <div className="flex items-baseline gap-3">
+          <h1 className="text-2xl font-display font-medium text-white tracking-wide">
             {user?.status || "BLACK"}
           </h1>
-        </motion.div>
+          <span className="text-[10px] uppercase tracking-[0.2em] text-white/30 font-sans">
+            статус
+          </span>
+        </div>
 
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1.2, duration: 1 }}
-          className="flex items-center justify-center gap-2 mt-4"
+          transition={{ delay: 0.6, duration: 0.8 }}
+          className="flex items-center gap-2"
         >
           <div className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
-          <span className="text-[10px] uppercase tracking-[0.2em] text-primary font-medium">
-            Доступ активен
+          <span className="text-[10px] uppercase tracking-[0.15em] text-primary font-medium">
+            Активен
           </span>
         </motion.div>
       </div>

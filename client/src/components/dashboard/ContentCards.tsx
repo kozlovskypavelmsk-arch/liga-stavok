@@ -43,8 +43,8 @@ export function ContentCards() {
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 1.8, duration: 0.8 }}
-      className="w-full mt-8"
+      transition={{ delay: 0.5, duration: 0.8 }}
+      className="w-full mt-2"
     >
       <div
         className="flex gap-3 overflow-x-auto pb-4 px-6 scrollbar-hide snap-x snap-mandatory"
@@ -55,7 +55,7 @@ export function ContentCards() {
             key={card.id}
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 2 + index * 0.15, duration: 0.5 }}
+            transition={{ delay: 0.7 + index * 0.1, duration: 0.5 }}
             className="snap-start shrink-0"
             data-testid={`card-content-${card.id}`}
           >
