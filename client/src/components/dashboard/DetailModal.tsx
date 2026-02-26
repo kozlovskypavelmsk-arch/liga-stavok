@@ -33,7 +33,8 @@ export function DetailModal({ isOpen, onClose, image, title, children }: DetailM
           >
             <button
               onClick={onClose}
-              className="fixed top-20 left-4 z-[60] flex items-center gap-2 px-3 py-2 rounded-full bg-black/60 backdrop-blur-sm text-white/80 hover:text-white transition-colors"
+              className="fixed left-4 z-[60] flex items-center gap-2 px-3 py-2 rounded-full bg-black/60 backdrop-blur-sm text-white/80 hover:text-white transition-colors"
+              style={{ top: "calc(env(safe-area-inset-top, 0px) + 56px)" }}
               data-testid="button-back-modal"
             >
               <ArrowLeft className="h-4 w-4" strokeWidth={2} />
@@ -63,7 +64,7 @@ export function DetailModal({ isOpen, onClose, image, title, children }: DetailM
               </div>
             </div>
 
-            <div className="fixed bottom-20 left-6 right-6 z-[60]">
+            <div className="fixed bottom-24 left-6 right-6 z-[60]">
               <button
                 onClick={() => {
                   onClose();
