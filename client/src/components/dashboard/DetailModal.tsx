@@ -33,7 +33,7 @@ export function DetailModal({ isOpen, onClose, image, title, children }: DetailM
           >
             <button
               onClick={onClose}
-              className="fixed top-14 left-4 z-[60] flex items-center gap-2 px-3 py-2 rounded-full bg-black/60 backdrop-blur-sm text-white/80 hover:text-white transition-colors"
+              className="fixed top-20 left-4 z-[60] flex items-center gap-2 px-3 py-2 rounded-full bg-black/60 backdrop-blur-sm text-white/80 hover:text-white transition-colors"
               data-testid="button-back-modal"
             >
               <ArrowLeft className="h-4 w-4" strokeWidth={2} />
@@ -63,17 +63,17 @@ export function DetailModal({ isOpen, onClose, image, title, children }: DetailM
               </div>
             </div>
 
-            <div className="fixed bottom-14 left-6 right-6 z-[60]">
+            <div className="fixed bottom-20 left-6 right-6 z-[60]">
               <button
                 onClick={() => {
                   onClose();
                   navigate("/concierge");
                 }}
-                className="w-full py-4 rounded-2xl flex items-center justify-center gap-3 text-white font-sans text-sm tracking-wide active:scale-[0.98] transition-transform duration-200"
+                className="w-full py-4 rounded-2xl flex items-center justify-center gap-3 text-white/80 font-sans text-sm tracking-wide active:scale-[0.98] transition-transform duration-200 backdrop-blur-xl"
                 style={{
-                  background: "linear-gradient(135deg, rgba(45,68,54,0.9) 0%, rgba(30,50,38,0.8) 100%)",
-                  border: "1px solid rgba(45,68,54,0.5)",
-                  boxShadow: "0 8px 32px rgba(0,0,0,0.4)",
+                  background: "rgba(255,255,255,0.06)",
+                  border: "1px solid rgba(255,255,255,0.1)",
+                  boxShadow: "inset 0 1px 0 rgba(255,255,255,0.08), 0 8px 32px rgba(0,0,0,0.3)",
                 }}
                 data-testid="button-concierge-modal"
               >
